@@ -119,15 +119,23 @@ def main(argv):
 
     profiler = None
     tracer = None
-    if mode in ("full", "memory"):
-        import tracemalloc
 
-        tracer = tracemalloc
-        tracer.start(25 if mode == "full" else 1)
+    # Ordering matters. Everything the harness itself allocates must be built
+    # BEFORE tracemalloc starts, or the profiler's own tables land in the peak
+    # and swamp the workload we are trying to measure.
     if mode == "full":
         import cProfile
 
         profiler = cProfile.Profile()
+
+    # Depth 1 is deliberate: allocations are grouped by "lineno", which only
+    # ever reads traceback[0]. A deeper trace would cost memory and time to
+    # record frames nothing downstream looks at.
+    if mode in ("full", "memory"):
+        import tracemalloc
+
+        tracer = tracemalloc
+        tracer.start(1)
 
     gc.collect()
     wall0 = time.perf_counter()

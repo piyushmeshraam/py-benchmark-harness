@@ -1,0 +1,555 @@
+{
+  "target": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+  "target_name": "optimized.py",
+  "generated_at": "2026-08-29 20:49:51 UTC",
+  "tool_version": "1.0.0",
+  "python_version": "3.14.3 (CPython)",
+  "platform": "Windows AMD64",
+  "command": "benchmark run optimized.py",
+  "duration": 2.1869990999693982,
+  "static": {
+    "path": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+    "lines": 82,
+    "sloc": 64,
+    "functions": 5,
+    "classes": 0,
+    "imports": 3,
+    "comprehensions": 1,
+    "max_loop_depth": 1,
+    "deepest_nest": {
+      "depth": 1,
+      "lineno": 24,
+      "end_lineno": 28,
+      "col": 4,
+      "scope": "build_records()",
+      "kinds": [
+        "for"
+      ]
+    },
+    "nests": [
+      {
+        "depth": 1,
+        "lineno": 24,
+        "end_lineno": 28,
+        "col": 4,
+        "scope": "build_records()",
+        "kinds": [
+          "for"
+        ]
+      },
+      {
+        "depth": 1,
+        "lineno": 36,
+        "end_lineno": 41,
+        "col": 4,
+        "scope": "find_duplicate_keys()",
+        "kinds": [
+          "for"
+        ]
+      },
+      {
+        "depth": 1,
+        "lineno": 54,
+        "end_lineno": 59,
+        "col": 4,
+        "scope": "score_neighbours()",
+        "kinds": [
+          "for"
+        ]
+      }
+    ],
+    "recursive_functions": [],
+    "findings": [],
+    "syntax_error": null
+  },
+  "profile": {
+    "status": "ok",
+    "returncode": 0,
+    "wall_time": 0.02645270002540201,
+    "cpu_time": 0.03125,
+    "profiled_time": 0.026362600000000017,
+    "peak_memory": 780073,
+    "current_memory": 359820,
+    "total_calls": 18385,
+    "primitive_calls": 18350,
+    "hot_functions": [
+      {
+        "name": "run_path",
+        "filename": "<frozen runpy>",
+        "lineno": 262,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 5.6200000000000004e-05,
+        "cumtime": 0.026320200000000002,
+        "percall": 5.6200000000000004e-05,
+        "share": 0.0021318079400362623,
+        "is_target": false
+      },
+      {
+        "name": "<built-in method builtins.exec>",
+        "filename": "~",
+        "lineno": 0,
+        "ncalls": 5,
+        "primitive_calls": 2,
+        "tottime": 2.65e-05,
+        "cumtime": 0.023463,
+        "percall": 5.3e-06,
+        "share": 0.0010052119290206575,
+        "is_target": false
+      },
+      {
+        "name": "_run_module_code",
+        "filename": "<frozen runpy>",
+        "lineno": 91,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 2.78e-05,
+        "cumtime": 0.022132600000000002,
+        "percall": 2.78e-05,
+        "share": 0.0010545242123311048,
+        "is_target": false
+      },
+      {
+        "name": "_run_code",
+        "filename": "<frozen runpy>",
+        "lineno": 65,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 4.1000000000000006e-06,
+        "cumtime": 0.022087700000000002,
+        "percall": 4.1000000000000006e-06,
+        "share": 0.00015552335505602627,
+        "is_target": false
+      },
+      {
+        "name": "<module>",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 1,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.00045630000000000003,
+        "cumtime": 0.022075,
+        "percall": 0.00045630000000000003,
+        "share": 0.01730861144196702,
+        "is_target": true
+      },
+      {
+        "name": "main",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 70,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 7.72e-05,
+        "cumtime": 0.0130913,
+        "percall": 7.72e-05,
+        "share": 0.002928390978128104,
+        "is_target": true
+      },
+      {
+        "name": "_find_and_load",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 1360,
+        "ncalls": 9,
+        "primitive_calls": 3,
+        "tottime": 6.24e-05,
+        "cumtime": 0.0109712,
+        "percall": 6.933333333333334e-06,
+        "share": 0.0023669895989014726,
+        "is_target": false
+      },
+      {
+        "name": "build_records",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 21,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.005930100000000001,
+        "cumtime": 0.0109079,
+        "percall": 0.005930100000000001,
+        "share": 0.2249436701994491,
+        "is_target": true
+      },
+      {
+        "name": "_find_and_load_unlocked",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 1308,
+        "ncalls": 9,
+        "primitive_calls": 3,
+        "tottime": 2.89e-05,
+        "cumtime": 0.0107816,
+        "percall": 3.211111111111111e-06,
+        "share": 0.0010962499905168678,
+        "is_target": false
+      },
+      {
+        "name": "_load_unlocked",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 914,
+        "ncalls": 9,
+        "primitive_calls": 3,
+        "tottime": 5.47e-05,
+        "cumtime": 0.0093376,
+        "percall": 6.077777777777778e-06,
+        "share": 0.0020749091516011307,
+        "is_target": false
+      },
+      {
+        "name": "exec_module",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 753,
+        "ncalls": 4,
+        "primitive_calls": 3,
+        "tottime": 1.6000000000000003e-05,
+        "cumtime": 0.009116500000000001,
+        "percall": 4.000000000000001e-06,
+        "share": 0.0006069204099747366,
+        "is_target": false
+      },
+      {
+        "name": "_call_with_frames_removed",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 483,
+        "ncalls": 19,
+        "primitive_calls": 6,
+        "tottime": 2.5300000000000002e-05,
+        "cumtime": 0.0079687,
+        "percall": 1.331578947368421e-06,
+        "share": 0.0009596928982725522,
+        "is_target": false
+      },
+      {
+        "name": "<module>",
+        "filename": "C:\\Python314\\Lib\\hashlib.py",
+        "lineno": 1,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 4.1700000000000004e-05,
+        "cumtime": 0.0053683,
+        "percall": 4.1700000000000004e-05,
+        "share": 0.0015817863184966572,
+        "is_target": false
+      },
+      {
+        "name": "module_from_spec",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 809,
+        "ncalls": 9,
+        "primitive_calls": 9,
+        "tottime": 2.7700000000000002e-05,
+        "cumtime": 0.0040435,
+        "percall": 3.077777777777778e-06,
+        "share": 0.0010507309597687627,
+        "is_target": false
+      },
+      {
+        "name": "create_module",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1051,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 5.9e-06,
+        "cumtime": 0.0036704000000000003,
+        "percall": 5.9e-06,
+        "share": 0.0002238019011781841,
+        "is_target": false
+      },
+      {
+        "name": "<built-in method _imp.create_dynamic>",
+        "filename": "~",
+        "lineno": 0,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.0036604000000000003,
+        "cumtime": 0.0036604000000000003,
+        "percall": 0.0036604000000000003,
+        "share": 0.13884821679197037,
+        "is_target": false
+      },
+      {
+        "name": "_find_spec",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 1243,
+        "ncalls": 9,
+        "primitive_calls": 9,
+        "tottime": 6.88e-05,
+        "cumtime": 0.0022465000000000002,
+        "percall": 7.644444444444445e-06,
+        "share": 0.002609757762891367,
+        "is_target": false
+      },
+      {
+        "name": "find_spec",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1284,
+        "ncalls": 5,
+        "primitive_calls": 5,
+        "tottime": 5.9e-06,
+        "cumtime": 0.0021046000000000003,
+        "percall": 1.1800000000000001e-06,
+        "share": 0.0002238019011781841,
+        "is_target": false
+      },
+      {
+        "name": "_get_spec",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1255,
+        "ncalls": 5,
+        "primitive_calls": 5,
+        "tottime": 3.09e-05,
+        "cumtime": 0.0020987000000000002,
+        "percall": 6.18e-06,
+        "share": 0.00117211504176371,
+        "is_target": false
+      },
+      {
+        "name": "find_spec",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1357,
+        "ncalls": 19,
+        "primitive_calls": 19,
+        "tottime": 0.0003075,
+        "cumtime": 0.0020594000000000003,
+        "percall": 1.6184210526315788e-05,
+        "share": 0.011664251629201967,
+        "is_target": false
+      },
+      {
+        "name": "_path_join",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 101,
+        "ncalls": 92,
+        "primitive_calls": 92,
+        "tottime": 0.0009636000000000001,
+        "cumtime": 0.0014846000000000002,
+        "percall": 1.0473913043478263e-05,
+        "share": 0.036551781690728515,
+        "is_target": false
+      },
+      {
+        "name": "randrange",
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 294,
+        "ncalls": 1200,
+        "primitive_calls": 1200,
+        "tottime": 0.00034750000000000004,
+        "cumtime": 0.001467,
+        "percall": 2.8958333333333335e-07,
+        "share": 0.013181552654138812,
+        "is_target": false
+      },
+      {
+        "name": "score_neighbours",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 45,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.0010342,
+        "cumtime": 0.001425,
+        "percall": 0.0010342,
+        "share": 0.03922981799974204,
+        "is_target": true
+      },
+      {
+        "name": "<module>",
+        "filename": "C:\\Python314\\Lib\\pkgutil.py",
+        "lineno": 1,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 4.61e-05,
+        "cumtime": 0.0013769000000000001,
+        "percall": 4.61e-05,
+        "share": 0.0017486894312397098,
+        "is_target": false
+      },
+      {
+        "name": "_get_code_from_file",
+        "filename": "<frozen runpy>",
+        "lineno": 250,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 1.56e-05,
+        "cumtime": 0.0013092000000000002,
+        "percall": 1.56e-05,
+        "share": 0.0005917473997253681,
+        "is_target": false
+      }
+    ],
+    "alloc_sites": [
+      {
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 511,
+        "size": 115934,
+        "count": 859
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 58,
+        "size": 60408,
+        "count": 944
+      },
+      {
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 491,
+        "size": 41920,
+        "count": 439
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 27,
+        "size": 14528,
+        "count": 158
+      },
+      {
+        "filename": "<frozen runpy>",
+        "lineno": 259,
+        "size": 10224,
+        "count": 103
+      },
+      {
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 950,
+        "size": 6512,
+        "count": 1
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 103,
+        "size": 4247,
+        "count": 22
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\hashlib.py",
+        "lineno": 137,
+        "size": 3952,
+        "count": 58
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 888,
+        "size": 3159,
+        "count": 14
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 24,
+        "size": 3120,
+        "count": 97
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 932,
+        "size": 2832,
+        "count": 1
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\examples\\optimized.py",
+        "lineno": 28,
+        "size": 2565,
+        "count": 100
+      }
+    ],
+    "stdout": "n=1200 records=1200 duplicates=0 edges=944 dup_ratio=0.0000\r\nsummary_bytes=3313\r\n",
+    "stderr": "",
+    "error": "",
+    "traceback": ""
+  },
+  "scaling": [
+    {
+      "n": 800,
+      "wall_time": 0.009495999955106527,
+      "peak_memory": 534407,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 1600,
+      "wall_time": 0.010862399998586625,
+      "peak_memory": 926353,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 3200,
+      "wall_time": 0.013329099980182946,
+      "peak_memory": 1560905,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 6400,
+      "wall_time": 0.017465499986428767,
+      "peak_memory": 3125496,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 12800,
+      "wall_time": 0.02710600005229935,
+      "peak_memory": 5682585,
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "complexity": {
+    "verdict": "O(n)",
+    "confidence": "high",
+    "static_estimate": "O(n)",
+    "empirical_estimate": "O(n)",
+    "empirical_exponent": 0.37116058513453365,
+    "fits": [
+      {
+        "label": "O(n)",
+        "r_squared": 0.9992165002509076,
+        "coefficient": 1.4512046435743042e-06,
+        "intercept": 0.008453824962392293
+      },
+      {
+        "label": "O(n log n)",
+        "r_squared": 0.9984945411924873,
+        "coefficient": 1.0375816424587393e-07,
+        "intercept": 0.009061753059214459
+      },
+      {
+        "label": "O(n^2)",
+        "r_squared": 0.9521870315742498,
+        "coefficient": 1.0001179739687997e-10,
+        "intercept": 0.011286485061741826
+      },
+      {
+        "label": "O(n^3)",
+        "r_squared": 0.893523355439237,
+        "coefficient": 7.350830480236177e-15,
+        "intercept": 0.012128294076775122
+      },
+      {
+        "label": "O(log n)",
+        "r_squared": 0.8714687482873664,
+        "coefficient": 0.004182310018222779,
+        "intercept": -0.03304641639871931
+      },
+      {
+        "label": "O(1)",
+        "r_squared": 0.0,
+        "coefficient": 0.0,
+        "intercept": 0.01565179999452084
+      },
+      {
+        "label": "O(2^n)",
+        "r_squared": 0.0,
+        "coefficient": 0.0,
+        "intercept": 0.01565179999452084
+      }
+    ],
+    "rationale": [
+      "AST loop nesting reaches depth 1 -> O(n).",
+      "Best empirical fit O(n) (R^2=0.9992) over 5 sizes, 3x time spread.",
+      "Log-log slope 0.37 (the empirical polynomial exponent).",
+      "Static and empirical signals agree."
+    ],
+    "agreement": "agree"
+  },
+  "budgets": {},
+  "grade": "A",
+  "score": 100,
+  "exit_reason": "all gates passed"
+}

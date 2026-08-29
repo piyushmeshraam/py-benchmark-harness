@@ -15,6 +15,9 @@ It answers three questions about a script in one command:
 No Docker. No external services. The HTML report has zero network dependencies -
 it opens from a `file://` path with byte-identical results.
 
+**Live dashboard: <https://piyushmeshraam.github.io/py-benchmark-harness/>**
+(also browsable in this repo under [`docs/`](docs/))
+
 ```
 benchmark run test_script.py --out reports/before --sizes 800,1600,3200,6400,12800
 ```
@@ -22,13 +25,26 @@ benchmark run test_script.py --out reports/before --sizes 800,1600,3200,6400,128
 ```
 ------------------------------- static analysis -------------------------------
   99 lines, 5 functions, 0 classes, max loop depth 2
+HIGH      PBH007       26  Function 'build_records' has a mutable default
+                           argument; the same object is shared by every call.
 HIGH      PBH003       50  O(n) membership test against list 'seen' inside a
                            loop -> O(n^2) overall.
+MEDIUM    PBH001       63  Loop nest of depth 2 in score_neighbours() -> worst
+                           case O(n^2).
+   ... 6 more
 ----------------------------- profiled execution ------------------------------
-  wall 221.51 ms | cpu 218.75 ms | peak 1.19 MB | 43,686 calls
+  wall 60.61 ms | cpu 62.50 ms | peak 692.37 KB | 43,686 calls
 -------------------------------- scaling sweep --------------------------------
-    n=800      12.00 ms
-    n=12800    522.10 ms
+    n=800      12.87 ms
+    n=1600     19.92 ms
+    n=3200     45.85 ms
+    n=6400     172.75 ms
+    n=12800    525.45 ms
+------------------------------- score breakdown -------------------------------
+  -24  2 high findings
+  -18  3 medium findings
+  -8   4 low findings
+  -12  complexity verdict O(n^2)
 ----------------------------------- summary -----------------------------------
   grade        F  (38/100)
   complexity   O(n^2)  (high confidence, agree)
@@ -40,7 +56,7 @@ HIGH      PBH003       50  O(n) membership test against list 'seen' inside a
 ## Install
 
 ```bash
-git clone https://github.com/OWNER/py-benchmark-harness.git
+git clone https://github.com/piyushmeshraam/py-benchmark-harness.git
 cd py-benchmark-harness
 python -m pip install -e ".[dev]"     # or: pip install -r requirements.txt
 benchmark version
@@ -152,6 +168,12 @@ fit and the recursion rule both correctly land on `O(2^n)`.
   size, so the memory curve is real without its cost landing in the timings.
 - Repeats keep the **minimum**, which is the least noisy estimator of true cost:
   noise can only add time.
+- `cProfile.Profile()` is constructed **before** `tracemalloc.start()`. Reversed,
+  the profiler's own tables land in the peak and pin every script to the same
+  number regardless of what it allocates.
+- `tracemalloc` traces at **depth 1**. Allocations are grouped by `lineno`, which
+  only reads `traceback[0]`; deeper traces cost time and memory to record frames
+  nothing downstream reads. Dropping from 25 to 1 cut profiling overhead ~4x.
 
 ## Reports
 
@@ -165,17 +187,55 @@ fit and the recursion rule both correctly land on `O(2^n)`.
   network.
 - **`report.json`** - the whole run as structured data, for trend tracking.
 
+## Publishing the dashboard
+
+The built dashboard is **committed to this repo** under [`docs/`](docs/):
+
+```
+docs/
+├── index.html            # landing page linking the three runs
+├── before/report.html    # test_script.py        - F, O(n^2)
+├── after/report.html     # examples/optimized.py - A, O(n)
+├── exponential/report.html
+└── .nojekyll
+```
+
+Because it is committed, it is browsable on GitHub without running anything, and
+GitHub Pages can serve it two different ways. Pick one:
+
+**Branch (simplest, works immediately).** Settings -> Pages -> Source: *Deploy
+from a branch* -> `main` / `/docs`. The committed snapshot goes live in about a
+minute at `https://piyushmeshraam.github.io/py-benchmark-harness/`. The Pages
+deploy job in CI is `continue-on-error`, so it stays a no-op rather than a red
+build.
+
+**Actions (always fresh).** Settings -> Pages -> Source: *GitHub Actions*. Every
+push rebuilds `docs/` from a real profiling run and deploys that instead of the
+committed snapshot. The deploy job prints the URL into the run summary.
+
+Regenerate the committed snapshot locally after changing the tool or the
+fixtures:
+
+```bash
+python -m harness run test_script.py          --out reports/before      --sizes 800,1600,3200,6400,12800
+python -m harness run examples/optimized.py   --out reports/after       --sizes 800,1600,3200,6400,12800
+python -m harness run examples/exponential.py --out reports/exponential --sizes 18,20,22,24,26
+python scripts/build_site.py --out docs \
+  --report "Before:reports/before" \
+  --report "After:reports/after" \
+  --report "Exponential:reports/exponential" --ref main
+```
+
 ## Continuous profiling
 
 [`.github/workflows/profiler.yml`](.github/workflows/profiler.yml) runs on every
-push. It installs the harness, profiles both fixtures, proves the gate rejects
-regressions, writes the Markdown report into the job summary, uploads the reports
-as artifacts, and deploys the dashboard to GitHub Pages.
+push, with three jobs:
 
-To get the public URL: **Settings -> Pages -> Source: GitHub Actions**, then push
-to your default branch. The workflow passes `enablement: true` to
-`actions/configure-pages`, so on a repo with the right permissions the first run
-turns Pages on by itself. The deploy job prints the URL into the run summary.
+- **test** - the suite on Python 3.10 / 3.11 / 3.12 / 3.13.
+- **profile** - installs the harness, runs static analysis, profiles all three
+  fixtures, asserts the gate rejects regressions, writes the Markdown report into
+  the job summary, rebuilds `docs/`, and uploads everything as build artifacts.
+- **deploy** - publishes the dashboard to Pages (optional, see above).
 
 The gate step is the one worth reading. It asserts the harness *fails* when it
 should, which is the only way to know a CI gate is load-bearing:
@@ -217,6 +277,7 @@ py-benchmark-harness/
 │   ├── dashboard.py     # standalone HTML, no external assets
 │   ├── formatting.py    # shared value formatters
 │   └── models.py        # typed, JSON-serialisable result containers
+├── docs/                # committed dashboard, served by GitHub Pages
 ├── scripts/build_site.py
 ├── tests/
 ├── examples/

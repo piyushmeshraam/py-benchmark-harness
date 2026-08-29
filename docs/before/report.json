@@ -1,0 +1,677 @@
+{
+  "target": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+  "target_name": "test_script.py",
+  "generated_at": "2026-08-29 20:49:46 UTC",
+  "tool_version": "1.0.0",
+  "python_version": "3.14.3 (CPython)",
+  "platform": "Windows AMD64",
+  "command": "benchmark run test_script.py",
+  "duration": 5.366943900007755,
+  "static": {
+    "path": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+    "lines": 99,
+    "sloc": 77,
+    "functions": 5,
+    "classes": 0,
+    "imports": 5,
+    "comprehensions": 0,
+    "max_loop_depth": 2,
+    "deepest_nest": {
+      "depth": 2,
+      "lineno": 63,
+      "end_lineno": 69,
+      "col": 8,
+      "scope": "score_neighbours()",
+      "kinds": [
+        "for",
+        "for"
+      ]
+    },
+    "nests": [
+      {
+        "depth": 2,
+        "lineno": 63,
+        "end_lineno": 69,
+        "col": 8,
+        "scope": "score_neighbours()",
+        "kinds": [
+          "for",
+          "for"
+        ]
+      },
+      {
+        "depth": 1,
+        "lineno": 30,
+        "end_lineno": 34,
+        "col": 4,
+        "scope": "build_records()",
+        "kinds": [
+          "for"
+        ]
+      },
+      {
+        "depth": 1,
+        "lineno": 48,
+        "end_lineno": 54,
+        "col": 4,
+        "scope": "find_duplicate_keys()",
+        "kinds": [
+          "for"
+        ]
+      },
+      {
+        "depth": 1,
+        "lineno": 61,
+        "end_lineno": 69,
+        "col": 4,
+        "scope": "score_neighbours()",
+        "kinds": [
+          "for"
+        ]
+      },
+      {
+        "depth": 1,
+        "lineno": 76,
+        "end_lineno": 77,
+        "col": 4,
+        "scope": "render_summary()",
+        "kinds": [
+          "for"
+        ]
+      }
+    ],
+    "recursive_functions": [],
+    "findings": [
+      {
+        "code": "PBH007",
+        "rule": "mutable-default-arg",
+        "severity": "high",
+        "lineno": 26,
+        "col": 0,
+        "message": "Function 'build_records' has a mutable default argument; the same object is shared by every call.",
+        "hint": "Default to None and build the container in the body.",
+        "scope": "<module>",
+        "snippet": "def build_records(count, cache=[]):  # mutable default - PBH007"
+      },
+      {
+        "code": "PBH003",
+        "rule": "quadratic-membership",
+        "severity": "high",
+        "lineno": 50,
+        "col": 11,
+        "message": "O(n) membership test against list 'seen' inside a loop -> O(n^2) overall.",
+        "hint": "Hoist a set out of the loop: seen_index = set(seen).",
+        "scope": "find_duplicate_keys()",
+        "snippet": "if key in seen:              # O(n) inside a loop - PBH003"
+      },
+      {
+        "code": "PBH001",
+        "rule": "nested-loops",
+        "severity": "medium",
+        "lineno": 63,
+        "col": 8,
+        "message": "Loop nest of depth 2 in score_neighbours() -> worst case O(n^2).",
+        "hint": "Hoist invariant work out of the inner loop, replace the inner scan with a dict/set index, or vectorise the operation.",
+        "scope": "score_neighbours()",
+        "snippet": "for offset in range(1, window):  # nested loop, depth 2 - PBH001"
+      },
+      {
+        "code": "PBH004",
+        "rule": "string-concat-in-loop",
+        "severity": "medium",
+        "lineno": 77,
+        "col": 8,
+        "message": "String 'text' is rebuilt by concatenation inside a loop -> quadratic copying.",
+        "hint": "Append the pieces to a list and call ''.join(parts) once afterwards.",
+        "scope": "render_summary()",
+        "snippet": "text += \"%d:%s\\n\" % (record[\"id\"], record[\"digest\"])  # quadratic copy - PBH004"
+      },
+      {
+        "code": "PBH008",
+        "rule": "bare-except",
+        "severity": "medium",
+        "lineno": 90,
+        "col": 4,
+        "message": "Bare `except:` also swallows KeyboardInterrupt and SystemExit.",
+        "hint": "Catch `Exception`, or the specific error you can actually handle.",
+        "scope": "main()",
+        "snippet": "except:  # bare except - PBH008"
+      },
+      {
+        "code": "PBH002",
+        "rule": "unused-import",
+        "severity": "low",
+        "lineno": 14,
+        "col": 0,
+        "message": "'json' is imported as 'json' but never used.",
+        "hint": "Remove it: every import costs module-load time and resident memory.",
+        "scope": "<module>",
+        "snippet": "import json          # unused - PBH002"
+      },
+      {
+        "code": "PBH002",
+        "rule": "unused-import",
+        "severity": "low",
+        "lineno": 17,
+        "col": 0,
+        "message": "'collections.OrderedDict' is imported as 'OrderedDict' but never used.",
+        "hint": "Remove it: every import costs module-load time and resident memory.",
+        "scope": "<module>",
+        "snippet": "from collections import OrderedDict  # unused - PBH002"
+      },
+      {
+        "code": "PBH009",
+        "rule": "global-mutation",
+        "severity": "low",
+        "lineno": 45,
+        "col": 4,
+        "message": "Global 'TOTAL_SCANNED' is mutated from inside a function.",
+        "hint": "Pass state in and return it out; globals make profiling runs order-dependent and defeat memoisation.",
+        "scope": "find_duplicate_keys()",
+        "snippet": "global TOTAL_SCANNED"
+      },
+      {
+        "code": "PBH006",
+        "rule": "range-len-iteration",
+        "severity": "low",
+        "lineno": 61,
+        "col": 4,
+        "message": "`for i in range(len(x))` indexes where it could iterate.",
+        "hint": "Use `for item in x`, or `for i, item in enumerate(x)`.",
+        "scope": "score_neighbours()",
+        "snippet": "for i in range(len(records)):        # range(len(x)) - PBH006"
+      }
+    ],
+    "syntax_error": null
+  },
+  "profile": {
+    "status": "ok",
+    "returncode": 0,
+    "wall_time": 0.05944480001926422,
+    "cpu_time": 0.0625,
+    "profiled_time": 0.05933960000000001,
+    "peak_memory": 708541,
+    "current_memory": 305810,
+    "total_calls": 43686,
+    "primitive_calls": 43651,
+    "hot_functions": [
+      {
+        "name": "run_path",
+        "filename": "<frozen runpy>",
+        "lineno": 262,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 3.23e-05,
+        "cumtime": 0.0592835,
+        "percall": 3.23e-05,
+        "share": 0.0005443245320157196,
+        "is_target": false
+      },
+      {
+        "name": "<built-in method builtins.exec>",
+        "filename": "~",
+        "lineno": 0,
+        "ncalls": 5,
+        "primitive_calls": 2,
+        "tottime": 3.4e-05,
+        "cumtime": 0.056070800000000004,
+        "percall": 6.8e-06,
+        "share": 0.0005729731915954943,
+        "is_target": false
+      },
+      {
+        "name": "_run_module_code",
+        "filename": "<frozen runpy>",
+        "lineno": 91,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.00015810000000000002,
+        "cumtime": 0.0556448,
+        "percall": 0.00015810000000000002,
+        "share": 0.0026643253409190486,
+        "is_target": false
+      },
+      {
+        "name": "_run_code",
+        "filename": "<frozen runpy>",
+        "lineno": 65,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 6.4000000000000006e-06,
+        "cumtime": 0.0554607,
+        "percall": 6.4000000000000006e-06,
+        "share": 0.00010785377724150481,
+        "is_target": false
+      },
+      {
+        "name": "<module>",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 1,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.0017587000000000002,
+        "cumtime": 0.0554407,
+        "percall": 0.0017587000000000002,
+        "share": 0.029637880942911643,
+        "is_target": true
+      },
+      {
+        "name": "main",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 82,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 5.39e-05,
+        "cumtime": 0.0418945,
+        "percall": 5.39e-05,
+        "share": 0.0009083310302057983,
+        "is_target": true
+      },
+      {
+        "name": "score_neighbours",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 58,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.0217075,
+        "cumtime": 0.0254966,
+        "percall": 0.0217075,
+        "share": 0.3658181046046821,
+        "is_target": true
+      },
+      {
+        "name": "_find_and_load",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 1360,
+        "ncalls": 9,
+        "primitive_calls": 3,
+        "tottime": 6.92e-05,
+        "cumtime": 0.013488600000000002,
+        "percall": 7.68888888888889e-06,
+        "share": 0.0011661689664237706,
+        "is_target": false
+      },
+      {
+        "name": "_find_and_load_unlocked",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 1308,
+        "ncalls": 9,
+        "primitive_calls": 3,
+        "tottime": 3.2200000000000003e-05,
+        "cumtime": 0.013301400000000001,
+        "percall": 3.5777777777777783e-06,
+        "share": 0.0005426393167463212,
+        "is_target": false
+      },
+      {
+        "name": "_load_unlocked",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 914,
+        "ncalls": 9,
+        "primitive_calls": 3,
+        "tottime": 5.8500000000000006e-05,
+        "cumtime": 0.011795400000000001,
+        "percall": 6.5000000000000004e-06,
+        "share": 0.00098585093259813,
+        "is_target": false
+      },
+      {
+        "name": "exec_module",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 753,
+        "ncalls": 4,
+        "primitive_calls": 3,
+        "tottime": 1.7500000000000002e-05,
+        "cumtime": 0.011575700000000001,
+        "percall": 4.3750000000000005e-06,
+        "share": 0.00029491267214473975,
+        "is_target": false
+      },
+      {
+        "name": "build_records",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 26,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.005812100000000001,
+        "cumtime": 0.0106695,
+        "percall": 0.005812100000000001,
+        "share": 0.09794639667271096,
+        "is_target": true
+      },
+      {
+        "name": "_call_with_frames_removed",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 483,
+        "ncalls": 19,
+        "primitive_calls": 6,
+        "tottime": 2.8800000000000002e-05,
+        "cumtime": 0.010030800000000001,
+        "percall": 1.5157894736842105e-06,
+        "share": 0.0004853419975867717,
+        "is_target": false
+      },
+      {
+        "name": "<module>",
+        "filename": "C:\\Python314\\Lib\\hashlib.py",
+        "lineno": 1,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 4.57e-05,
+        "cumtime": 0.008086300000000001,
+        "percall": 4.57e-05,
+        "share": 0.0007701433781151202,
+        "is_target": false
+      },
+      {
+        "name": "module_from_spec",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 809,
+        "ncalls": 9,
+        "primitive_calls": 9,
+        "tottime": 2.8800000000000002e-05,
+        "cumtime": 0.006423600000000001,
+        "percall": 3.2000000000000003e-06,
+        "share": 0.0004853419975867717,
+        "is_target": false
+      },
+      {
+        "name": "create_module",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1051,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 9.7e-06,
+        "cumtime": 0.0060212,
+        "percall": 9.7e-06,
+        "share": 0.00016346588113165574,
+        "is_target": false
+      },
+      {
+        "name": "<built-in method _imp.create_dynamic>",
+        "filename": "~",
+        "lineno": 0,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.0060076,
+        "cumtime": 0.0060076,
+        "percall": 0.0060076,
+        "share": 0.10124099252438504,
+        "is_target": false
+      },
+      {
+        "name": "find_duplicate_keys",
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 38,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 0.005066500000000001,
+        "cumtime": 0.0053197,
+        "percall": 0.005066500000000001,
+        "share": 0.08538143162407565,
+        "is_target": true
+      },
+      {
+        "name": "<built-in method builtins.len>",
+        "filename": "~",
+        "lineno": 0,
+        "ncalls": 27589,
+        "primitive_calls": 27589,
+        "tottime": 0.0037968000000000003,
+        "cumtime": 0.0037968000000000003,
+        "percall": 1.3762006596832071e-07,
+        "share": 0.06398425334852273,
+        "is_target": false
+      },
+      {
+        "name": "_find_spec",
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 1243,
+        "ncalls": 9,
+        "primitive_calls": 9,
+        "tottime": 7.27e-05,
+        "cumtime": 0.0023409000000000004,
+        "percall": 8.077777777777778e-06,
+        "share": 0.0012251515008527187,
+        "is_target": false
+      },
+      {
+        "name": "find_spec",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1284,
+        "ncalls": 5,
+        "primitive_calls": 5,
+        "tottime": 7.000000000000001e-06,
+        "cumtime": 0.0021875,
+        "percall": 1.4000000000000001e-06,
+        "share": 0.00011796506885789589,
+        "is_target": false
+      },
+      {
+        "name": "_get_spec",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1255,
+        "ncalls": 5,
+        "primitive_calls": 5,
+        "tottime": 3.03e-05,
+        "cumtime": 0.0021805,
+        "percall": 6.0600000000000004e-06,
+        "share": 0.0005106202266277494,
+        "is_target": false
+      },
+      {
+        "name": "find_spec",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 1357,
+        "ncalls": 19,
+        "primitive_calls": 19,
+        "tottime": 0.0003101,
+        "cumtime": 0.0021408,
+        "percall": 1.6321052631578947e-05,
+        "share": 0.005225852550404787,
+        "is_target": false
+      },
+      {
+        "name": "get_code",
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 826,
+        "ncalls": 4,
+        "primitive_calls": 4,
+        "tottime": 6.81e-05,
+        "cumtime": 0.0017276000000000001,
+        "percall": 1.7025e-05,
+        "share": 0.001147631598460387,
+        "is_target": false
+      },
+      {
+        "name": "_get_code_from_file",
+        "filename": "<frozen runpy>",
+        "lineno": 250,
+        "ncalls": 1,
+        "primitive_calls": 1,
+        "tottime": 1.4900000000000001e-05,
+        "cumtime": 0.0015661000000000002,
+        "percall": 1.4900000000000001e-05,
+        "share": 0.0002510970751403784,
+        "is_target": false
+      }
+    ],
+    "alloc_sites": [
+      {
+        "filename": "<frozen importlib._bootstrap_external>",
+        "lineno": 511,
+        "size": 115888,
+        "count": 858
+      },
+      {
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 491,
+        "size": 41900,
+        "count": 439
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 33,
+        "size": 14712,
+        "count": 160
+      },
+      {
+        "filename": "<frozen runpy>",
+        "lineno": 259,
+        "size": 10579,
+        "count": 105
+      },
+      {
+        "filename": "<frozen importlib._bootstrap>",
+        "lineno": 950,
+        "size": 6512,
+        "count": 1
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 69,
+        "size": 6136,
+        "count": 96
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 103,
+        "size": 4247,
+        "count": 22
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\hashlib.py",
+        "lineno": 137,
+        "size": 3949,
+        "count": 58
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 888,
+        "size": 3159,
+        "count": 14
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 30,
+        "size": 3040,
+        "count": 95
+      },
+      {
+        "filename": "C:\\Python314\\Lib\\random.py",
+        "lineno": 932,
+        "size": 2832,
+        "count": 1
+      },
+      {
+        "filename": "D:\\Work\\PM\\repo\\repo1\\py-benchmark-harness\\test_script.py",
+        "lineno": 34,
+        "size": 2565,
+        "count": 100
+      }
+    ],
+    "stdout": "n=1200 records=1200 duplicates=0 edges=96 dup_ratio=0.0000\r\nscanned=1200 summary_bytes=3312\r\n",
+    "stderr": "",
+    "error": "",
+    "traceback": ""
+  },
+  "scaling": [
+    {
+      "n": 800,
+      "wall_time": 0.012151300034020096,
+      "peak_memory": 488771,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 1600,
+      "wall_time": 0.02054989995667711,
+      "peak_memory": 780102,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 3200,
+      "wall_time": 0.04536420002114028,
+      "peak_memory": 1357260,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 6400,
+      "wall_time": 0.17007699998794124,
+      "peak_memory": 2523483,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "n": 12800,
+      "wall_time": 0.5256580999703147,
+      "peak_memory": 4863158,
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "complexity": {
+    "verdict": "O(n^2)",
+    "confidence": "high",
+    "static_estimate": "O(n^2)",
+    "empirical_estimate": "O(n^2)",
+    "empirical_exponent": 1.3918869109959429,
+    "fits": [
+      {
+        "label": "O(n^2)",
+        "r_squared": 0.9962267083953185,
+        "coefficient": 3.1317922967025478e-09,
+        "intercept": 0.01806362982754589
+      },
+      {
+        "label": "O(n log n)",
+        "r_squared": 0.9789658648120586,
+        "coefficient": 3.1452630006017553e-06,
+        "intercept": -0.045006645577257254
+      },
+      {
+        "label": "O(n)",
+        "r_squared": 0.9690792727445229,
+        "coefficient": 4.3752439513154574e-05,
+        "intercept": -0.06225199999122799
+      },
+      {
+        "label": "O(n^3)",
+        "r_squared": 0.9685282420365028,
+        "coefficient": 2.342951817465442e-13,
+        "intercept": 0.042454359628647964
+      },
+      {
+        "label": "O(log n)",
+        "r_squared": 0.7358440183976793,
+        "coefficient": 0.11765406999038533,
+        "intercept": -1.2151869711157184
+      },
+      {
+        "label": "O(1)",
+        "r_squared": 0.0,
+        "coefficient": 0.0,
+        "intercept": 0.15476009999401868
+      },
+      {
+        "label": "O(2^n)",
+        "r_squared": 0.0,
+        "coefficient": 0.0,
+        "intercept": 0.15476009999401868
+      }
+    ],
+    "rationale": [
+      "AST loop nesting reaches depth 2 -> O(n^2).",
+      "Best empirical fit O(n^2) (R^2=0.9962) over 5 sizes, 43x time spread.",
+      "Log-log slope 1.39 (the empirical polynomial exponent).",
+      "Static and empirical signals agree."
+    ],
+    "agreement": "agree"
+  },
+  "budgets": {},
+  "grade": "F",
+  "score": 38,
+  "exit_reason": "all gates passed"
+}

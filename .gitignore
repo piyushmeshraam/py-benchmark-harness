@@ -6,7 +6,11 @@ dist/
 .venv/
 venv/
 .pytest_cache/
+
+# Scratch output from local runs. The published dashboard lives in docs/ and is
+# committed on purpose - see README, "Publishing the dashboard".
 benchmark-report/
 reports/
 site/
+
 .DS_Store

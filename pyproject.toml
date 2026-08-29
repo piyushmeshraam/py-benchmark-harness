@@ -35,8 +35,8 @@ benchmark = "harness.main:cli"
 py-benchmark-harness = "harness.main:cli"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/py-benchmark-harness"
-Issues = "https://github.com/OWNER/py-benchmark-harness/issues"
+Homepage = "https://github.com/piyushmeshraam/py-benchmark-harness"
+Issues = "https://github.com/piyushmeshraam/py-benchmark-harness/issues"
 
 [tool.setuptools]
 packages = ["harness"]

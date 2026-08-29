@@ -1,0 +1,374 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="py-benchmark-harness 1.0.0"><title>Profile Report exponential.py</title><style>
+:root{
+  --ground:#0C0F10; --ground-2:#101415; --ground-3:#151A1B;
+  --glass:rgba(226,235,232,.045); --glass-2:rgba(226,235,232,.028);
+  --line:rgba(226,235,232,.10); --line-strong:rgba(226,235,232,.20);
+  --ink:#E3E8E5; --ink-dim:#8B9591; --ink-faint:#5A6461;
+  --sand:#C9BFA6; --sand-dim:rgba(201,191,166,.22);
+  --ok:#7FA98D; --warn:#C7A362; --crit:#BF6F66;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Segoe UI Mono",Consolas,"Liberation Mono",monospace;
+  --sans:"IBM Plex Sans","Segoe UI",Roboto,-apple-system,Helvetica,Arial,sans-serif;
+  --cond:"IBM Plex Sans Condensed","Roboto Condensed","Avenir Next Condensed","Segoe UI",var(--sans);
+  --r:3px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--sans); font-size:14px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 460px at 12% -8%, rgba(201,191,166,.055), transparent 62%),
+    radial-gradient(760px 420px at 92% 4%, rgba(127,169,141,.04), transparent 60%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 26px 72px}
+code,kbd,pre,.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------------- type */
+.eyebrow{
+  font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-faint);
+}
+h1{font-family:var(--cond);font-size:28px;font-weight:700;letter-spacing:-.01em;margin:6px 0 0;text-wrap:balance}
+h2{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+   color:var(--ink-dim);margin:0}
+h3{font-family:var(--cond);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+   color:var(--ink-faint);margin:0 0 10px}
+p{margin:0 0 10px}
+
+/* --------------------------------------------------------------- shell */
+.rail{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between;
+      padding-bottom:20px;border-bottom:1px solid var(--line-strong)}
+.rail-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.rail-meta b{color:var(--ink-dim);font-weight:400}
+.target{font-family:var(--mono);font-size:12px;color:var(--sand);word-break:break-all}
+
+.sigil{display:flex;align-items:center;gap:14px}
+.grade{
+  width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:var(--r);
+  font-family:var(--cond);font-size:34px;font-weight:700;line-height:1;
+  border:1px solid var(--line-strong);background:var(--glass);
+}
+.grade[data-tone=ok]{color:var(--ok);border-color:rgba(127,169,141,.45);box-shadow:inset 0 0 26px rgba(127,169,141,.10)}
+.grade[data-tone=warn]{color:var(--warn);border-color:rgba(199,163,98,.45);box-shadow:inset 0 0 26px rgba(199,163,98,.10)}
+.grade[data-tone=crit]{color:var(--crit);border-color:rgba(191,111,102,.45);box-shadow:inset 0 0 26px rgba(191,111,102,.10)}
+.grade small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-faint);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--glass-2);
+  font-family:var(--mono);font-size:11px;color:var(--ink-dim);white-space:nowrap;
+}
+.chip b{color:var(--ink);font-weight:500}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--ink-faint);flex:none}
+.chip[data-tone=ok] .dot{background:var(--ok)} .chip[data-tone=warn] .dot{background:var(--warn)}
+.chip[data-tone=crit] .dot{background:var(--crit)} .chip[data-tone=accent] .dot{background:var(--sand)}
+
+/* --------------------------------------------------------------- panels */
+.grid{display:grid;gap:14px}
+.gauges{grid-template-columns:repeat(4,1fr);margin:26px 0 14px}
+.split{grid-template-columns:7fr 5fr;align-items:start}
+.panel{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--glass);
+  backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);
+  padding:16px 18px;position:relative;overflow:hidden;
+}
+.panel::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(226,235,232,.22),transparent)}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.panel-head .note{font-family:var(--mono);font-size:10px;color:var(--ink-faint)}
+
+.gauge .k{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-faint)}
+.gauge .v{font-family:var(--mono);font-size:25px;letter-spacing:-.02em;margin:6px 0 3px;color:var(--ink)}
+.gauge .v small{font-size:13px;color:var(--ink-dim)}
+.gauge .s{font-family:var(--mono);font-size:10px;color:var(--ink-faint)}
+
+.meter{height:3px;border-radius:2px;background:rgba(226,235,232,.09);overflow:hidden;margin-top:11px}
+.meter i{display:block;height:100%;width:0;background:var(--sand);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.meter i[data-tone=ok]{background:var(--ok)} .meter i[data-tone=warn]{background:var(--warn)}
+.meter i[data-tone=crit]{background:var(--crit)}
+
+/* ---------------------------------------------------------------- chart */
+.chart-tabs{display:flex;gap:4px}
+.tab{
+  font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 10px;border-radius:2px;border:1px solid transparent;background:none;color:var(--ink-faint);cursor:pointer;
+}
+.tab:hover{color:var(--ink-dim)}
+.tab[aria-selected=true]{color:var(--ground);background:var(--sand);border-color:var(--sand)}
+.tab:focus-visible,.fbtn:focus-visible,summary:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+#plot{display:block;width:100%;height:auto;touch-action:none}
+.axis-line{stroke:var(--line);stroke-width:1}
+.grid-line{stroke:rgba(226,235,232,.055);stroke-width:1}
+.tick{fill:var(--ink-faint);font-family:var(--mono);font-size:9px}
+.fit-path{fill:none;stroke:var(--ink-faint);stroke-width:1.25;stroke-dasharray:3 4;opacity:.85}
+.data-area{fill:url(#fillGrad)}
+.data-path{fill:none;stroke:var(--sand);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pt{fill:var(--ground);stroke:var(--sand);stroke-width:1.5}
+.pt-last{fill:var(--sand)}
+.cross{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:2 3}
+.readout{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  border-top:1px solid var(--line);padding-top:10px;min-height:34px}
+.readout b{color:var(--ink);font-weight:400}
+.legend{display:flex;gap:14px;font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:2px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--sand);vertical-align:middle;margin-right:5px}
+.legend .dash{border-top:1px dashed var(--ink-faint)}
+
+/* ---------------------------------------------------------------- tables */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 10px 7px 0;border-bottom:1px solid rgba(226,235,232,.05);vertical-align:baseline}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .name{font-family:var(--mono);color:var(--ink-dim);word-break:break-all}
+.tbl .name.own{color:var(--sand)}
+.scroll{overflow-x:auto;margin:0 -18px;padding:0 18px}
+.share{position:relative;min-width:96px}
+.share i{position:absolute;left:0;top:50%;transform:translateY(-50%);height:9px;background:var(--sand-dim);
+  border-radius:1px;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.share span{position:relative;font-family:var(--mono);font-size:11px}
+
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:12px}
+.kv dt{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-faint);white-space:nowrap;align-self:center}
+.kv dd{margin:0;font-family:var(--mono);color:var(--ink);text-align:right}
+
+/* -------------------------------------------------------------- findings */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:none;color:var(--ink-faint)}
+.fbtn[aria-pressed=true]{border-color:var(--line-strong);color:var(--ink);background:var(--glass)}
+.fbtn:hover{color:var(--ink-dim)}
+.finds{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.find{display:grid;grid-template-columns:2px 1fr;gap:14px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--glass-2);padding:0;overflow:hidden}
+.find[hidden]{display:none}
+.find .stripe{background:var(--ink-faint)}
+.find[data-sev=critical] .stripe{background:var(--crit)}
+.find[data-sev=high] .stripe{background:var(--crit);opacity:.75}
+.find[data-sev=medium] .stripe{background:var(--warn)}
+.find[data-sev=low] .stripe{background:var(--sand);opacity:.6}
+.find[data-sev=info] .stripe{background:var(--ink-faint)}
+.find-body{padding:12px 16px 13px 2px}
+.find-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:5px}
+.sev{font-family:var(--cond);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;border:1px solid currentColor}
+.sev-critical,.sev-high{color:var(--crit)} .sev-medium{color:var(--warn)}
+.sev-low{color:var(--sand)} .sev-info{color:var(--ink-faint)}
+.find-head code{font-size:11px;color:var(--ink-dim)}
+.find-head .loc{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-left:auto}
+.find-msg{margin:0;font-size:13px}
+.find pre{margin:9px 0 0;padding:8px 11px;border-left:1px solid var(--line-strong);background:rgba(0,0,0,.24);
+  font-size:11px;color:var(--ink-dim);overflow-x:auto;white-space:pre}
+.find .hint{margin:9px 0 0;font-size:12px;color:var(--ink-dim)}
+.find .hint b{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sand);margin-right:7px}
+.empty{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding:14px 0}
+
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;font-family:var(--cond);font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint)}
+summary:hover{color:var(--ink-dim)}
+details pre{margin:10px 0 0;padding:11px 13px;background:rgba(0,0,0,.28);border:1px solid var(--line);
+  border-radius:var(--r);font-size:11px;color:var(--ink-dim);overflow-x:auto;max-height:340px}
+.rationale{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:7px}
+.rationale li{position:relative;padding-left:16px;font-size:12px;color:var(--ink-dim)}
+.rationale li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--sand)}
+
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:8px 22px;
+  justify-content:space-between}
+.banner{border:1px solid rgba(191,111,102,.45);background:rgba(191,111,102,.08);border-radius:var(--r);
+  padding:12px 16px;margin:20px 0 0;font-family:var(--mono);font-size:12px;color:var(--crit)}
+
+@media (max-width:940px){
+  .gauges{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:22px 16px 48px}
+  .gauges{grid-template-columns:1fr}
+  h1{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style></head><body><div class="wrap"><header class="rail"><div><div class="eyebrow">py-benchmark-harness &middot; profiling run</div><h1>exponential.py</h1><div class="target">D:\Work\PM\repo\repo1\py-benchmark-harness\examples\exponential.py</div><div class="chips" style="margin-top:12px"><span class="chip" data-tone="accent"><i class="dot"></i>COMPLEXITY <b>O(2^n)</b></span><span class="chip" data-tone="ok"><i class="dot"></i>CONFIDENCE <b>HIGH</b></span><span class="chip" data-tone="ok"><i class="dot"></i>STATUS <b>OK</b></span><span class="chip" data-tone="crit"><i class="dot"></i>FINDINGS <b>1</b></span></div></div><div class="sigil"><div class="grade" data-tone="crit">F<small>58/100</small></div><div class="rail-meta"><div><b>generated</b> 2026-08-29 20:49:54 UTC</div><div><b>python</b> 3.14.3 (CPython)</div><div><b>platform</b> Windows AMD64</div><div><b>harness</b> v1.0.0</div><div><b>duration</b> 1.697 s</div></div></div></header><div class="grid gauges"><div class="panel gauge"><div class="k">Wall time</div><div class="v">27.12<small> ms</small></div><div class="s">115% CPU-bound, 0 ns off-CPU</div><div class="meter"><i data-tone="ok" data-fill="100.0%"></i></div></div><div class="panel gauge"><div class="k">Peak memory</div><div class="v">279.16<small> KB</small></div><div class="s">98.33 KB still held at exit (35%)</div><div class="meter"><i data-tone="ok" data-fill="35.2%"></i></div></div><div class="panel gauge"><div class="k">Function calls</div><div class="v">150,660</div><div class="s">85% of profiled time in exponential.py</div><div class="meter"><i data-tone="ok" data-fill="84.5%"></i></div></div><div class="panel gauge"><div class="k">Static findings</div><div class="v">1</div><div class="s">worst severity: high</div><div class="meter"><i data-tone="crit" data-fill="80.0%"></i></div></div></div><div class="grid split"><section class="panel"><div class="panel-head"><h2>Growth curve</h2><div class="chart-tabs" role="tablist"><button class="tab" role="tab" data-series="time" aria-selected="true">Wall time</button><button class="tab" role="tab" data-series="mem" aria-selected="false">Peak memory</button></div></div><svg id="plot" viewBox="0 0 720 300" role="img" aria-label="Wall time plotted against input size"></svg><div class="legend"><span><i></i>measured</span><span><i class="dash"></i>fitted O(2^n)</span></div><div class="readout" id="readout"></div></section><section class="panel"><div class="panel-head"><h2>Complexity</h2><span class="note">AST + curve fit</span></div><dl class="kv"><dt>Static</dt><dd>O(2^n)</dd><dt>Empirical</dt><dd>O(2^n)</dd><dt>Log-log slope</dt><dd>8.39</dd><dt>Loop depth</dt><dd>0</dd><dt>Agreement</dt><dd>agree</dd><dt>Verdict</dt><dd style="color:var(--sand)">O(2^n)</dd></dl><ul class="rationale"><li>AST loop nesting reaches depth 0 -&gt; O(2^n).</li><li>Unmemoised branching recursion dominates the loop nesting.</li><li>Best empirical fit O(2^n) (R^2=0.9736) over 5 sizes, 8x time spread.</li><li>Log-log slope 8.39 (the empirical polynomial exponent).</li><li>Static and empirical signals agree.</li></ul><h3 style="margin-top:18px">Candidate model fits</h3><table class="tbl"><thead><tr><th>Model</th><th class="n">R&#178;</th><th>Quality of fit</th></tr></thead><tbody><tr><td class="name">O(2^n)</td><td class="n">0.9736</td><td class="share"><i data-fill="97.4%"></i><span>97%</span></td></tr><tr><td class="name">O(n^3)</td><td class="n">0.8927</td><td class="share"><i data-fill="89.3%"></i><span>89%</span></td></tr><tr><td class="name">O(n^2)</td><td class="n">0.8589</td><td class="share"><i data-fill="85.9%"></i><span>86%</span></td></tr><tr><td class="name">O(n log n)</td><td class="n">0.8304</td><td class="share"><i data-fill="83.0%"></i><span>83%</span></td></tr><tr><td class="name">O(n)</td><td class="n">0.8207</td><td class="share"><i data-fill="82.1%"></i><span>82%</span></td></tr><tr><td class="name">O(log n)</td><td class="n">0.7790</td><td class="share"><i data-fill="77.9%"></i><span>78%</span></td></tr><tr><td class="name">O(1)</td><td class="n">0.0000</td><td class="share"><i data-fill="0.0%"></i><span>0%</span></td></tr></tbody></table></section></div><div class="grid" style="margin-top:14px"><section class="panel"><div class="panel-head"><h2>Hot path</h2><span class="note">cProfile &middot; top 12 by cumulative time &middot; brass = your file</span></div><div class="scroll"><table class="tbl"><thead><tr><th>Frame</th><th class="n">Calls</th><th class="n">tottime</th><th class="n">cumtime</th><th>Share of total</th></tr></thead><tbody><tr><td class="name">&lt;frozen runpy&gt;:262 in run_path()</td><td class="n">1</td><td class="n">50.9 us</td><td class="n">26.94 ms</td><td class="share"><i data-fill="0.2%"></i><span>0.2%</span></td></tr><tr><td class="name">~:0 in &lt;built-in method builtins.exec&gt;()</td><td class="n">2</td><td class="n">9.6 us</td><td class="n">23.49 ms</td><td class="share"><i data-fill="0.0%"></i><span>0.0%</span></td></tr><tr><td class="name">&lt;frozen runpy&gt;:91 in _run_module_code()</td><td class="n">1</td><td class="n">28.4 us</td><td class="n">22.88 ms</td><td class="share"><i data-fill="0.1%"></i><span>0.1%</span></td></tr><tr><td class="name">&lt;frozen runpy&gt;:65 in _run_code()</td><td class="n">1</td><td class="n">2.3 us</td><td class="n">22.83 ms</td><td class="share"><i data-fill="0.0%"></i><span>0.0%</span></td></tr><tr><td class="name own">examples/exponential.py:1 in &lt;module&gt;()</td><td class="n">1</td><td class="n">7.5 us</td><td class="n">22.82 ms</td><td class="share"><i data-fill="0.0%"></i><span>0.0%</span></td></tr><tr><td class="name own">examples/exponential.py:23 in main()</td><td class="n">1</td><td class="n">25.0 us</td><td class="n">22.80 ms</td><td class="share"><i data-fill="0.1%"></i><span>0.1%</span></td></tr><tr><td class="name own">examples/exponential.py:16 in fib()</td><td class="n">150,049</td><td class="n">22.76 ms</td><td class="n">22.76 ms</td><td class="share"><i data-fill="84.4%"></i><span>84.4%</span></td></tr><tr><td class="name">&lt;frozen importlib._bootstrap&gt;:1360 in _find_and_load()</td><td class="n">1</td><td class="n">18.9 us</td><td class="n">2.05 ms</td><td class="share"><i data-fill="0.1%"></i><span>0.1%</span></td></tr><tr><td class="name">&lt;frozen importlib._bootstrap&gt;:1308 in _find_and_load_unlocked()</td><td class="n">1</td><td class="n">9.5 us</td><td class="n">1.91 ms</td><td class="share"><i data-fill="0.0%"></i><span>0.0%</span></td></tr><tr><td class="name">&lt;frozen runpy&gt;:250 in _get_code_from_file()</td><td class="n">1</td><td class="n">46.4 us</td><td class="n">1.34 ms</td><td class="share"><i data-fill="0.2%"></i><span>0.2%</span></td></tr><tr><td class="name">&lt;frozen importlib._bootstrap&gt;:914 in _load_unlocked()</td><td class="n">1</td><td class="n">18.6 us</td><td class="n">1.28 ms</td><td class="share"><i data-fill="0.1%"></i><span>0.1%</span></td></tr><tr><td class="name">&lt;frozen importlib._bootstrap_external&gt;:753 in exec_module()</td><td class="n">1</td><td class="n">12.7 us</td><td class="n">1.17 ms</td><td class="share"><i data-fill="0.0%"></i><span>0.0%</span></td></tr></tbody></table></div></section></div><div class="grid split" style="margin-top:14px"><section class="panel"><div class="panel-head"><h2>Source shape</h2><span class="note">AST &middot; no execution</span></div><dl class="kv"><dt>Lines / SLOC</dt><dd>29 / 19</dd><dt>Functions</dt><dd>2</dd><dt>Classes</dt><dd>0</dd><dt>Imports</dt><dd>1</dd><dt>Comprehensions</dt><dd>0</dd><dt>Max nest depth</dt><dd>0</dd><dt>Recursive fns</dt><dd>fib</dd></dl></section><section class="panel"><div class="panel-head"><h2>Allocation sites</h2><span class="note">tracemalloc</span></div><div class="scroll"><table class="tbl"><thead><tr><th>Location</th><th class="n">Blocks</th><th>Bytes held</th></tr></thead><tbody><tr><td class="name">&lt;frozen importlib._bootstrap_external&gt;:511</td><td class="n">150</td><td class="share"><i data-fill="100.0%"></i><span>25.85 KB</span></td></tr><tr><td class="name">&lt;frozen runpy&gt;:259</td><td class="n">92</td><td class="share"><i data-fill="26.6%"></i><span>6.88 KB</span></td></tr><tr><td class="name">&lt;frozen importlib._bootstrap&gt;:950</td><td class="n">1</td><td class="share"><i data-fill="24.6%"></i><span>6.36 KB</span></td></tr><tr><td class="name">harness/_runner.py:145</td><td class="n">31</td><td class="share"><i data-fill="7.7%"></i><span>2.00 KB</span></td></tr><tr><td class="name">collections/__init__.py:515</td><td class="n">9</td><td class="share"><i data-fill="6.7%"></i><span>1.74 KB</span></td></tr><tr><td class="name">collections/__init__.py:447</td><td class="n">15</td><td class="share"><i data-fill="5.0%"></i><span>1.28 KB</span></td></tr><tr><td class="name">examples/exponential.py:16</td><td class="n">22</td><td class="share"><i data-fill="3.9%"></i><span>1.00 KB</span></td></tr><tr><td class="name">&lt;frozen importlib._bootstrap_external&gt;:950</td><td class="n">14</td><td class="share"><i data-fill="3.6%"></i><span>941 B</span></td></tr></tbody></table></div></section></div><div class="grid" style="margin-top:14px"><section class="panel"><div class="panel-head"><h2>Findings</h2><div class="filters"><button class="fbtn" data-sev="high" aria-pressed="false">HIGH 1</button></div></div><div class="finds"><article class="find" data-sev="high"><div class="stripe"></div><div class="find-body"><div class="find-head"><span class="sev sev-high">HIGH</span><code>PBH010</code><span class="loc">line 16 &middot; col 0 &middot; &lt;module&gt;</span></div><p class="find-msg">&#x27;fib&#x27; recurses 2 times per call with no cache -&gt; exponential branching.</p><pre>def fib(n):</pre><p class="hint"><b>Fix</b>Add @functools.cache / @functools.lru_cache, or rewrite iteratively.</p></div></article></div><p class="empty" id="no-match" hidden>No findings at that severity.</p></section><section class="panel"><div class="panel-head"><h2>Captured output</h2><span class="note">from the profiled subprocess</span></div><details><summary>Captured stdout</summary><pre>fib(24) = 46368</pre></details></section></div><footer class="foot"><span>py-benchmark-harness 1.0.0  ::  benchmark run exponential.py</span><span>2026-08-29 20:49:54 UTC</span><span>no external assets &middot; open offline</span></footer></div><script>window.__PBH__={"scaling": [{"n": 18, "t": 0.0013113999739289284, "mem": 238205}, {"n": 20, "t": 0.0016518000047653913, "mem": 238205}, {"n": 22, "t": 0.0025974000454880297, "mem": 238205}, {"n": 24, "t": 0.0050965999835170805, "mem": 238205}, {"n": 26, "t": 0.01056529994821176, "mem": 238205}], "fit": {"label": "O(2^n)", "a": 1.335384206961862e-10, "b": 0.001857070620692531, "r2": 0.9735790036704025}};</script><script>
+(function(){
+  "use strict";
+  var D = window.__PBH__;
+  var BASIS = {
+    "O(1)":       function(n){ return 1; },
+    "O(log n)":   function(n){ return n > 1 ? Math.log2(n) : 0; },
+    "O(n)":       function(n){ return n; },
+    "O(n log n)": function(n){ return n > 1 ? n * Math.log2(n) : 0; },
+    "O(n^2)":     function(n){ return n * n; },
+    "O(n^3)":     function(n){ return n * n * n; },
+    "O(2^n)":     function(n){ return Math.pow(2, Math.min(n, 60)); }
+  };
+
+  /* ---------------------------------------------------------- meters */
+  requestAnimationFrame(function(){
+    var bars = document.querySelectorAll("[data-fill]");
+    for (var i = 0; i < bars.length; i++) bars[i].style.width = bars[i].getAttribute("data-fill");
+  });
+
+  /* ----------------------------------------------------------- chart */
+  var plot = document.getElementById("plot");
+  if (plot && D.scaling.length >= 2) {
+    var W = 720, H = 300, M = { t: 16, r: 14, b: 34, l: 62 };
+    var iw = W - M.l - M.r, ih = H - M.t - M.b;
+    var series = "time", hoverIdx = -1;
+
+    function values(){
+      return D.scaling.map(function(p){ return series === "time" ? p.t : p.mem; });
+    }
+    function fmtTime(v){
+      if (v >= 1) return v.toFixed(3) + " s";
+      if (v >= 1e-3) return (v * 1e3).toFixed(2) + " ms";
+      return (v * 1e6).toFixed(1) + " us";
+    }
+    function fmtBytes(v){
+      var u = ["B","KB","MB","GB"], k = 0;
+      while (v >= 1024 && k < u.length - 1) { v /= 1024; k++; }
+      return (k ? v.toFixed(2) : v.toFixed(0)) + " " + u[k];
+    }
+    /* Axis ticks follow the selected series; the readout always shows both. */
+    function fmt(v){ return series === "time" ? fmtTime(v) : fmtBytes(v); }
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+    function render(){
+      var ns = D.scaling.map(function(p){ return p.n; });
+      var vs = values();
+      var nMin = Math.min.apply(null, ns), nMax = Math.max.apply(null, ns);
+      var vMax = Math.max.apply(null, vs) * 1.14 || 1;
+      var x = function(n){ return M.l + (nMax === nMin ? iw / 2 : (n - nMin) / (nMax - nMin) * iw); };
+      var y = function(v){ return M.t + ih - (v / vMax) * ih; };
+      var s = [];
+
+      s.push('<defs><linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">' +
+             '<stop offset="0%" stop-color="#C9BFA6" stop-opacity=".20"/>' +
+             '<stop offset="100%" stop-color="#C9BFA6" stop-opacity="0"/></linearGradient></defs>');
+
+      for (var g = 0; g <= 4; g++) {
+        var gy = M.t + (ih / 4) * g;
+        s.push('<line class="grid-line" x1="' + M.l + '" y1="' + gy + '" x2="' + (W - M.r) + '" y2="' + gy + '"/>');
+        s.push('<text class="tick" x="' + (M.l - 9) + '" y="' + (gy + 3) + '" text-anchor="end">' +
+               esc(fmt(vMax * (1 - g / 4))) + '</text>');
+      }
+      s.push('<line class="axis-line" x1="' + M.l + '" y1="' + (M.t + ih) + '" x2="' + (W - M.r) +
+             '" y2="' + (M.t + ih) + '"/>');
+
+      /* fitted model curve, drawn behind the measured line */
+      if (D.fit && BASIS[D.fit.label] && series === "time") {
+        var f = BASIS[D.fit.label], seg = [];
+        for (var i = 0; i <= 60; i++) {
+          var nn = nMin + (nMax - nMin) * (i / 60);
+          var pv = D.fit.a * f(nn) + D.fit.b;
+          if (!isFinite(pv)) continue;
+          seg.push((i ? "L" : "M") + x(nn).toFixed(1) + " " + y(Math.max(0, pv)).toFixed(1));
+        }
+        if (seg.length) s.push('<path class="fit-path" d="' + seg.join(" ") + '"/>');
+      }
+
+      var line = [], area = [];
+      for (var j = 0; j < ns.length; j++) {
+        var px = x(ns[j]).toFixed(1), py = y(vs[j]).toFixed(1);
+        line.push((j ? "L" : "M") + px + " " + py);
+        area.push((j ? "L" : "M") + px + " " + py);
+      }
+      area.push("L" + x(ns[ns.length - 1]).toFixed(1) + " " + (M.t + ih));
+      area.push("L" + x(ns[0]).toFixed(1) + " " + (M.t + ih) + "Z");
+      s.push('<path class="data-area" d="' + area.join(" ") + '"/>');
+      s.push('<path class="data-path" d="' + line.join(" ") + '"/>');
+
+      for (var k = 0; k < ns.length; k++) {
+        var cx = x(ns[k]), cy = y(vs[k]);
+        var last = k === ns.length - 1;
+        s.push('<circle class="pt' + (last ? " pt-last" : "") + '" cx="' + cx.toFixed(1) +
+               '" cy="' + cy.toFixed(1) + '" r="' + (k === hoverIdx ? 5 : 3.2) + '"/>');
+        s.push('<text class="tick" x="' + cx.toFixed(1) + '" y="' + (M.t + ih + 16) +
+               '" text-anchor="middle">' + esc(ns[k].toLocaleString()) + '</text>');
+      }
+      s.push('<text class="tick" x="' + (M.l + iw / 2) + '" y="' + (H - 4) +
+             '" text-anchor="middle" style="letter-spacing:.14em">INPUT SIZE  n  (HARNESS_N)</text>');
+
+      if (hoverIdx >= 0) {
+        var hx = x(ns[hoverIdx]).toFixed(1);
+        s.push('<line class="cross" x1="' + hx + '" y1="' + M.t + '" x2="' + hx + '" y2="' + (M.t + ih) + '"/>');
+      }
+
+      plot.innerHTML = s.join("");
+      var out = document.getElementById("readout");
+      if (hoverIdx >= 0) {
+        var p = D.scaling[hoverIdx];
+        var prev = hoverIdx > 0 ? D.scaling[hoverIdx - 1] : null;
+        var growth = prev && prev.t > 0 ? (p.t / prev.t).toFixed(2) + "x vs n=" + prev.n.toLocaleString() : "baseline";
+        out.innerHTML = "n <b>" + p.n.toLocaleString() + "</b>" +
+                        "<span>wall <b>" + esc(fmtTime(p.t)) + "</b></span>" +
+                        "<span>peak <b>" + esc(fmtBytes(p.mem)) + "</b></span>" +
+                        "<span>growth <b>" + esc(growth) + "</b></span>";
+      } else {
+        out.innerHTML = D.fit
+          ? 'Measured <b>' + esc(D.scaling.length) + ' sizes</b><span>best fit <b>' + esc(D.fit.label) +
+            '</b> (R&#178; ' + D.fit.r2.toFixed(4) + ')</span><span>hover a point for detail</span>'
+          : 'Hover a point for detail.';
+      }
+    }
+
+    function nearest(evt){
+      var r = plot.getBoundingClientRect();
+      var px = (evt.clientX - r.left) / r.width * W;
+      var ns = D.scaling.map(function(p){ return p.n; });
+      var nMin = Math.min.apply(null, ns), nMax = Math.max.apply(null, ns);
+      var best = -1, bestD = Infinity;
+      for (var i = 0; i < ns.length; i++) {
+        var xx = M.l + (nMax === nMin ? iw / 2 : (ns[i] - nMin) / (nMax - nMin) * iw);
+        var d = Math.abs(xx - px);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return bestD < 46 ? best : -1;
+    }
+    plot.addEventListener("mousemove", function(e){
+      var i = nearest(e);
+      if (i !== hoverIdx) { hoverIdx = i; render(); }
+    });
+    plot.addEventListener("mouseleave", function(){ hoverIdx = -1; render(); });
+
+    var tabs = document.querySelectorAll(".tab");
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener("click", function(){
+        series = this.getAttribute("data-series");
+        for (var q = 0; q < tabs.length; q++)
+          tabs[q].setAttribute("aria-selected", String(tabs[q] === this));
+        hoverIdx = -1; render();
+      });
+    }
+    render();
+  }
+
+  /* -------------------------------------------------------- findings */
+  var active = null;
+  var btns = document.querySelectorAll(".fbtn");
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener("click", function(){
+      var sev = this.getAttribute("data-sev");
+      active = (active === sev) ? null : sev;
+      for (var q = 0; q < btns.length; q++)
+        btns[q].setAttribute("aria-pressed", String(btns[q].getAttribute("data-sev") === active));
+      var rows = document.querySelectorAll(".find"), shown = 0;
+      for (var r = 0; r < rows.length; r++) {
+        var hit = !active || rows[r].getAttribute("data-sev") === active;
+        rows[r].hidden = !hit;
+        if (hit) shown++;
+      }
+      var none = document.getElementById("no-match");
+      if (none) none.hidden = shown > 0;
+    });
+  }
+})();
+</script></body></html>
