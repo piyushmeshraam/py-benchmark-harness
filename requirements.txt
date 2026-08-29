@@ -1,0 +1,8 @@
+# Runtime dependencies for py-benchmark-harness.
+# Everything else (ast, cProfile, tracemalloc, runpy, subprocess) is stdlib.
+typer>=0.9
+rich>=13.0
+
+# Development / CI only:
+#   pip install -e ".[dev]"
+pytest>=7.4

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-benchmark-harness"
+version = "1.0.0"
+description = "Static analysis, execution profiling and Big-O estimation for Python scripts, with Markdown and standalone HTML reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "py-benchmark-harness" }]
+keywords = ["profiling", "benchmark", "ast", "cprofile", "tracemalloc", "complexity", "ci"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "typer>=0.9",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+benchmark = "harness.main:cli"
+py-benchmark-harness = "harness.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/py-benchmark-harness"
+Issues = "https://github.com/OWNER/py-benchmark-harness/issues"
+
+[tool.setuptools]
+packages = ["harness"]
+
+[tool.setuptools.package-data]
+harness = ["_runner.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

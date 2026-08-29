@@ -1,0 +1,191 @@
+name: Profiler
+
+# Runs on every push: install the harness, profile the fixture script, publish
+# the dashboards. No Docker anywhere - the harness only needs a Python runtime.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profiler-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  # Small enough to keep CI fast, wide enough to fit a curve.
+  SWEEP_SIZES: "200,400,800,1600,3200"
+
+jobs:
+  # ---------------------------------------------------------------- unit tests
+  test:
+    name: Tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install harness
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run test suite
+        run: python -m pytest -q
+
+  # ------------------------------------------------------------------- profile
+  profile:
+    name: Profile fixture script
+    runs-on: ubuntu-latest
+    outputs:
+      grade: ${{ steps.verdict.outputs.grade }}
+      verdict: ${{ steps.verdict.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install harness
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          benchmark version
+
+      # Fast fail: static analysis needs no execution, so it runs first.
+      - name: Static analysis
+        run: benchmark analyze test_script.py --hints
+
+      - name: Profile the slow fixture
+        run: |
+          benchmark run test_script.py \
+            --out reports/before \
+            --sizes "$SWEEP_SIZES" \
+            --repeats 2 \
+            --timeout 180 \
+            --fail-on critical \
+            --max-complexity "O(n^2)"
+
+      - name: Profile the optimized fixture
+        run: |
+          benchmark run examples/optimized.py \
+            --out reports/after \
+            --sizes "$SWEEP_SIZES" \
+            --repeats 2 \
+            --timeout 180 \
+            --fail-on critical \
+            --max-complexity "O(n log n)"
+
+      # Proves the gate is real: the same script must fail a stricter threshold.
+      - name: Verify the CI gate rejects regressions
+        run: |
+          if benchmark run test_script.py --no-scale --quiet \
+               --out reports/gate-check --format json --fail-on high; then
+            echo "::error::the gate passed but test_script.py has high-severity findings"
+            exit 1
+          fi
+          echo "Gate correctly returned non-zero for high-severity findings."
+
+      - name: Extract verdict
+        id: verdict
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          data = json.load(open("reports/before/report.json"))
+          print("grade=%s" % data["grade"])
+          print("verdict=%s" % data["complexity"]["verdict"])
+          PY
+
+      - name: Publish report to the job summary
+        run: |
+          {
+            echo "## Continuous profiling"
+            echo
+            echo "| Target | Grade | Verdict |"
+            echo "|---|---|---|"
+            python - <<'PY'
+          import json
+          for label, path in (("test_script.py", "reports/before"),
+                              ("examples/optimized.py", "reports/after")):
+              d = json.load(open(path + "/report.json"))
+              print("| `%s` | %s (%d/100) | `%s` |" % (
+                  label, d["grade"], d["score"], d["complexity"]["verdict"]))
+          PY
+            echo
+            echo "<details><summary>Full report - test_script.py</summary>"
+            echo
+            cat reports/before/report.md
+            echo
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the dashboard site
+        run: |
+          python scripts/build_site.py \
+            --out site \
+            --report "Before:reports/before" \
+            --report "After:reports/after" \
+            --ref "${{ github.ref_name }}@${{ github.sha }}"
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-reports-${{ github.run_number }}
+          path: |
+            reports/
+            site/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # -------------------------------------------------------------------- deploy
+  # Publishes the dashboard to a public URL so reviewers can open it directly.
+  deploy:
+    name: Publish dashboard
+    needs: profile
+    if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Announce the URL
+        run: |
+          {
+            echo "### Dashboard published"
+            echo
+            echo "Grade \`${{ needs.profile.outputs.grade }}\` - verdict \`${{ needs.profile.outputs.verdict }}\`"
+            echo
+            echo "<${{ steps.deployment.outputs.page_url }}>"
+          } >> "$GITHUB_STEP_SUMMARY"
